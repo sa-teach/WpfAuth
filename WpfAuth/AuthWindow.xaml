@@ -1,0 +1,98 @@
+<Window x:Class="WpfAuth.AuthWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Авторизация"
+        Width="460" Height="590"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="24,16,24,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="52"/>   <!-- заголовок -->
+            <RowDefinition Height="36"/>   <!-- логин -->
+            <RowDefinition Height="36"/>   <!-- пароль -->
+            <RowDefinition Height="28"/>   <!-- подсказка капчи -->
+            <RowDefinition Height="270"/>  <!-- пазл -->
+            <RowDefinition Height="36"/>   <!-- кнопка перемешать -->
+            <RowDefinition Height="48"/>   <!-- кнопка войти -->
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0"
+                   Text="Авторизация"
+                   FontSize="22" FontWeight="Bold"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+        <!-- Логин -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="80"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="Логин:"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"
+                       Margin="0,0,8,0"/>
+            <TextBox Grid.Column="1" x:Name="txtLogin"
+                     Height="28" VerticalContentAlignment="Center" Padding="4,0"/>
+        </Grid>
+
+        <!-- Пароль -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="80"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="Пароль:"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"
+                       Margin="0,0,8,0"/>
+            <PasswordBox Grid.Column="1" x:Name="txtPassword"
+                         Height="28" Padding="4,4,0,0"/>
+        </Grid>
+
+        <!-- Подсказка -->
+        <TextBlock Grid.Row="3"
+                   Text="Сложите изображение (кликните два фрагмента, чтобы поменять местами):"
+                   TextWrapping="Wrap" VerticalAlignment="Center" FontSize="11"
+                   Foreground="#555"/>
+
+        <!-- Пазл 2×2 — ячейки добавляются в коде -->
+        <UniformGrid Grid.Row="4" x:Name="gridPuzzle"
+                     Rows="2" Columns="2"
+                     Width="260" Height="260"
+                     HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+        <!-- Перемешать -->
+        <Button Grid.Row="5"
+                Content="Перемешать"
+                Width="200" Height="28"
+                HorizontalAlignment="Center"
+                Click="btnShuffle_Click"/>
+
+        <!-- Войти -->
+        <Button Grid.Row="6"
+                Content="Войти"
+                Width="200" Height="38"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                FontSize="13" FontWeight="Bold"
+                Background="#4682B4" Foreground="White"
+                BorderThickness="0"
+                Click="btnEnter_Click">
+            <Button.Style>
+                <Style TargetType="Button">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}"
+                                        CornerRadius="4"
+                                        Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Button.Style>
+        </Button>
+    </Grid>
+</Window>

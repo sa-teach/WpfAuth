@@ -1,0 +1,125 @@
+<Window x:Class="WpfAuth.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Рабочий стол администратора"
+        Width="820" Height="510"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>   <!-- шапка: заголовок + кнопка выйти -->
+            <RowDefinition Height="24"/>   <!-- метка "Список пользователей" -->
+            <RowDefinition Height="*"/>    <!-- таблица -->
+            <RowDefinition Height="24"/>   <!-- метка "Редактирование" -->
+            <RowDefinition Height="40"/>   <!-- поля редактирования -->
+            <RowDefinition Height="40"/>   <!-- кнопки -->
+            <RowDefinition Height="28"/>   <!-- статус -->
+        </Grid.RowDefinitions>
+
+        <!-- ── Шапка ── -->
+        <Grid Grid.Row="0" Margin="10,8,10,6">
+            <TextBlock x:Name="lblTitle"
+                       Text="Рабочий стол администратора"
+                       FontSize="13" FontWeight="Bold"
+                       VerticalAlignment="Center"/>
+            <Button Content="Выйти"
+                    Width="88" Height="28"
+                    HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Background="#CD5C5C" Foreground="White" BorderThickness="0"
+                    Click="btnLogout_Click"/>
+        </Grid>
+
+        <!-- ── Метка таблицы ── -->
+        <TextBlock Grid.Row="1"
+                   Text="Список пользователей:"
+                   FontWeight="Bold" Margin="10,0,0,0"
+                   VerticalAlignment="Center"/>
+
+        <!-- ── Таблица пользователей ── -->
+        <DataGrid Grid.Row="2" x:Name="dgvUsers"
+                  Margin="10,2,10,4"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  RowHeaderWidth="0"
+                  GridLinesVisibility="Horizontal"
+                  SelectionChanged="dgvUsers_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Логин"
+                                    Binding="{Binding Login}"
+                                    Width="*"/>
+                <DataGridTextColumn Header="Роль"
+                                    Binding="{Binding Role}"
+                                    Width="160"/>
+                <DataGridTextColumn Header="Заблокирован"
+                                    Binding="{Binding BlockedText}"
+                                    Width="115"/>
+                <DataGridTextColumn Header="Попыток"
+                                    Binding="{Binding FailedAttempts}"
+                                    Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- ── Метка редактирования ── -->
+        <TextBlock Grid.Row="3"
+                   Text="Добавление / редактирование пользователя:"
+                   FontWeight="Bold" Margin="10,0,0,0"
+                   VerticalAlignment="Center"/>
+
+        <!-- ── Поля редактирования ── -->
+        <Grid Grid.Row="4" Margin="10,4,10,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="52"/>
+                <ColumnDefinition Width="145"/>
+                <ColumnDefinition Width="62"/>
+                <ColumnDefinition Width="145"/>
+                <ColumnDefinition Width="46"/>
+                <ColumnDefinition Width="155"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0" Text="Логин:"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"
+                       Margin="0,0,6,0"/>
+            <TextBox Grid.Column="1" x:Name="txtEditLogin"
+                     Height="26" VerticalContentAlignment="Center" Padding="4,0"/>
+
+            <TextBlock Grid.Column="2" Text="Пароль:"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"
+                       Margin="8,0,6,0"/>
+            <PasswordBox Grid.Column="3" x:Name="txtEditPassword"
+                         Height="26" Padding="4,4,0,0"/>
+
+            <TextBlock Grid.Column="4" Text="Роль:"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"
+                       Margin="8,0,6,0"/>
+            <ComboBox Grid.Column="5" x:Name="cmbEditRole"
+                      Height="26" VerticalContentAlignment="Center"/>
+
+            <CheckBox Grid.Column="6" x:Name="chkBlocked"
+                      Content="Заблокирован"
+                      VerticalAlignment="Center" Margin="12,0,0,0"/>
+        </Grid>
+
+        <!-- ── Кнопки ── -->
+        <StackPanel Grid.Row="5" Orientation="Horizontal"
+                    Margin="10,4,0,0" VerticalAlignment="Center">
+            <Button Content="Новый пользователь"
+                    Width="175" Height="28" Margin="0,0,8,0"
+                    Click="btnNew_Click"/>
+            <Button Content="Сохранить"
+                    Width="145" Height="28"
+                    Background="#4682B4" Foreground="White" BorderThickness="0"
+                    Click="btnSave_Click"/>
+        </StackPanel>
+
+        <!-- ── Строка статуса ── -->
+        <TextBlock Grid.Row="6" x:Name="lblStatus"
+                   Margin="10,4,0,0"
+                   Foreground="#228B22" FontStyle="Italic"
+                   VerticalAlignment="Center"/>
+    </Grid>
+</Window>
